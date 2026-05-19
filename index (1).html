@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium TopUp - Tugas Informatika</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #004ecc;
+            --secondary: #00c3ff;
+            --bg-light: #f4f7fe;
+            --dark: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--dark);
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 102, 255, 0.1);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #64748b;
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: radial-gradient(circle at top right, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        /* --- GAME SELECTION CARDS --- */
+        .grid-games {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.12);
+        }
+
+        .game-img-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .game-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .game-img {
+            transform: scale(1.08);
+        }
+
+        .card-body {
+            padding: 25px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-body h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .card-body p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* --- INTERACTIVE FORM POPUP (SIMULASI) --- */
+        .form-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            display: none; /* Muncul ketika klik tombol topup */
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.2);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-box {
+            background: var(--bg-light);
+            padding: 15px;
+            border-radius: 12px;
+            display: inline-block;
+            margin: 15px 0;
+            border: 1px dashed var(--primary);
+        }
+
+        .contact-box p {
+            margin: 5px 0;
+            font-size: 15px;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Vibe<span>TopUp</span></div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#games">Pilih Game</a>
+            <a href="#kontak">Bantuan</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Level Up Game Favoritmu</h1>
+        <p>Top up aman, instant, dan termurah. Dukungan penuh 24 jam untuk pengalaman gaming terbaik.</p>
+    </section>
+
+    <main class="container" id="games">
+        <h2 class="section-title">Pilih Game Terpopuler</h2>
+        
+        <div class="grid-games">
+            <div class="card">
+                <div class="game-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" alt="Free Fire" class="game-img">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>Free Fire</h3>
+                        <p>Dapatkan Diamond FF instant untuk membeli Bundle Premium, skin senjata Evo, dan Karakter terbaru favoritmu.</p>
+                    </div>
+                    <button class="btn btn-block" onclick="bukaForm('Free Fire')">Top Up FF</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="game-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80" alt="Mobile Legends" class="game-img">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>Mobile Legends</h3>
+                        <p>Isi ulang Diamond MLBB untuk membeli Skin Starlight, Epic, hingga Collector secara aman dan 100% legal.</p>
+                    </div>
+                    <button class="btn btn-block" onclick="bukaForm('Mobile Legends')">Top Up MLBB</button>
+                </div>
+            </div>
+        </div>
+
+        <section id="form-topup" class="form-section">
+            <h3 id="form-title" style="margin-bottom: 20px; color: var(--primary);">Form Top Up</h3>
+            <form onsubmit="prosesTransaksi(event)">
+                <div class="form-group">
+                    <label>1. Masukkan User ID Game</label>
+                    <input type="text" placeholder="Contoh: 12345678 (2345)" required>
+                </div>
+                <div class="form-group">
+                    <label>2. Pilih Nominal Diamond</label>
+                    <select required>
+                        <option value="">-- Pilih Jumlah Diamond --</option>
+                        <option value="50">50 Diamonds - Rp 8.000</option>
+                        <option value="150">150 Diamonds - Rp 23.000</option>
+                        <option value="500">500 Diamonds - Rp 75.000</option>
+                        <option value="1000">1000 Diamonds - Rp 145.000</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>3. Metode Pembayaran</label>
+                    <select required>
+                        <option value="">-- Pilih Pembayaran --</option>
+                        <option value="qris">QRIS (Gopay/OVO/Dana)</option>
+                        <option value="shopeepay">ShopeePay</option>
+                        <option value="tf_bank">Transfer Bank (BCA/Mandiri)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Kirim & Bayar Sekarang</button>
+            </form>
+        </section>
+    </main>
+
+    <footer id="kontak">
+        <div class="footer-content">
+            <h3>Layanan Pengguna & Bantuan</h3>
+            <p>Mengalami masalah atau keterlambatan masuknya diamond? Hubungi admin kami:</p>
+            
+            <div class="contact-box">
+                <p><strong>Penanggung Jawab:</strong> Kak Ismail</p>
+                <p><strong>WhatsApp:</strong> +62 821-9988-7766</p>
+            </div>
+            
+            <p style="font-size: 14px; color: #64748b;">Layanan ini aktif 24 Jam dengan sistem otomatis.</p>
+        </div>
+        <div class="copyright">
+            &copy; 2026 VibeTopUp. Dibuat khusus untuk Tugas Mata Pelajaran Informatika.
+        </div>
+    </footer>
+
+    <script>
+        function bukaForm(namaGame) {
+            const formSection = document.getElementById('form-topup');
+            const formTitle = document.getElementById('form-title');
+            
+            formSection.style.display = 'block';
+            formTitle.innerText = 'Form Top Up ' + namaGame;
+            
+            // Otomatis scroll ke area form
+            formSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function prosesTransaksi(event) {
+            event.preventDefault();
+            alert('Terimakasih');
+        }
+    </script>
+
+</body>
+</html>
